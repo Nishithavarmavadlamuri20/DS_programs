@@ -1,0 +1,36 @@
+#include<stdio.h>
+void radixsort(int a[],int n)
+{
+	int max=a[0],i,place;
+	for(i=1;i<n;i++)
+	{
+		if(a[i]>max)
+		{
+			max=a[i];
+		}
+	}
+	for(place=1;max/place>0;place=place*10)
+	{
+		countsort(a,n,place)
+	}
+}
+countsort(a,n,place)
+{
+	count[10]={10};temp{n};
+	for(i=0;i<n;i++)
+	{
+		count[(a[i]/place)%10]++;
+	}
+	for(i=1;i<10;i++)
+	{
+		count[i]=count[i]+count[i-1];
+	}
+	for(i=n-1;i>=0;i--)
+	{
+		temp[--count[(a[i]/place)%10]]=a[i];
+	}
+	for(i=0;i<n;i++)
+	{
+		a[i]=temp[i];
+	}
+}
